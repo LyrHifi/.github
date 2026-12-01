@@ -69,10 +69,9 @@ middle of a track, and installs as an LMS plugin or runs in Docker.
 
 Your Android phone as a hi-fi player. It plays from LMS, Roon or LyrDSP on a
 USB DAC through its own USB driver, bit-perfect in PCM and DSD, without the
-Android audio stack. It also plays in hi-res on the built-in DAC of
-LG V series phones and of digital audio players such as HiBy, Cayin and FiiO,
-and on the other outputs of the phone. It starts
-when you plug in the DAC, pauses for a call and resumes after it.
+Android audio stack. Devices with a hi-res built-in DAC, such as LG V series
+phones and HiBy, Cayin and FiiO digital audio players, can use it too, as
+can any other output of the phone.
 
 <p>
   <picture>
