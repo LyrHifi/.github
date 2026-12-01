@@ -85,19 +85,19 @@ can any other output of the phone.
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/lyrdroid-status-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="images/lyrdroid-status-light.png">
-    <img alt="LyrDroid status page" src="images/lyrdroid-status-light.png" width="250">
+    <img alt="LyrDroid status page" src="images/lyrdroid-status-light.png" width="220">
   </picture>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/lyrdroid-drawer-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="images/lyrdroid-drawer-light.png">
-    <img alt="LyrDroid menu" src="images/lyrdroid-drawer-light.png" width="250">
+    <img alt="LyrDroid menu" src="images/lyrdroid-drawer-light.png" width="220">
   </picture>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/lyrdroid-settings-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="images/lyrdroid-settings-light.png">
-    <img alt="LyrDroid settings" src="images/lyrdroid-settings-light.png" width="250">
+    <img alt="LyrDroid settings" src="images/lyrdroid-settings-light.png" width="220">
   </picture>
 </p>
 
