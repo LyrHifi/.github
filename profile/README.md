@@ -35,8 +35,7 @@ every pair of headphones.**
 The player for your computer or streamer. It runs on macOS, Linux, FreeBSD and
 Windows, plays from LMS or Roon directly or through LyrDSP, and sends the
 music to your DAC untouched. With LMS it takes the place of Squeezelite, and
-on Windows it plays through ASIO natively. A USB DAC that is switched off or
-unplugged picks up again where it left off.
+on Windows it plays through ASIO natively.
 
 [Install and documentation](https://github.com/LyrHifi/lyrplayer#readme)
 
