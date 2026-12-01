@@ -4,8 +4,7 @@ LyrHifi plays music from Lyrion Music Server (LMS), or from Roon through its
 Squeezebox support, on computers, streamers and Android devices, and carries
 the samples to the DAC bit-perfect. LyrDSP, an optional DSP engine between the
 server and the players, gives each player its own conversion and correction
-profile, processed in 64-bit float, and writes the source samples unchanged
-when there is nothing to process.
+profile.
 
 ## Components
 
