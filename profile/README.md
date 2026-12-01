@@ -15,8 +15,9 @@ every pair of headphones.**
 - **Play your library bit-perfect.** Music from Lyrion Music Server (LMS) or
   Roon reaches your DAC sample for sample, on a computer, a streamer or an
   Android phone, PCM and DSD alike.
-- **Use a USB DAC with an Android phone.** LyrDroid drives the DAC on its own,
-  at the rate of each track, and shows whether the playback is bit-perfect.
+- **Use a USB DAC with an Android phone.** LyrDroid drives the DAC with its own
+  USB driver, at the rate of each track, PCM and DSD, and shows whether the
+  playback is bit-perfect.
 - **Correct each room and each pair of headphones.** Every player gets its own
   profile: parametric EQ for room modes, FIR filters from your measurements,
   gain, delay and crossfeed for headphones.
@@ -33,8 +34,9 @@ every pair of headphones.**
 
 The player for your computer or streamer. It runs on macOS, Linux, FreeBSD and
 Windows, plays from LMS or Roon directly or through LyrDSP, and sends the
-music to your DAC untouched. A USB DAC that is switched off or unplugged picks
-up again where it left off.
+music to your DAC untouched. With LMS it takes the place of Squeezelite, and
+on Windows it plays through ASIO natively. A USB DAC that is switched off or
+unplugged picks up again where it left off.
 
 [Install and documentation](https://github.com/LyrHifi/lyrplayer#readme)
 
@@ -67,7 +69,10 @@ middle of a track, and installs as an LMS plugin or runs in Docker.
 ### LyrDroid
 
 Your Android phone as a hi-fi player. It plays from LMS, Roon or LyrDSP on a
-USB DAC, on the built-in DAC or on the other outputs of the phone. It starts
+USB DAC through its own USB driver, bit-perfect in PCM and DSD, without the
+Android audio stack. It also plays in hi-res on the built-in DAC of
+LG V series phones and of digital audio players such as HiBy, Cayin and FiiO,
+and on the other outputs of the phone. It starts
 when you plug in the DAC, pauses for a call and resumes after it.
 
 <p>
@@ -101,47 +106,25 @@ LyrPlayer and LyrDSP use to talk to LMS, available for your own players.
 
 Bit-perfect playback in the living room or at the desk.
 
-```mermaid
-flowchart LR
-    SRV["Your music server (LMS or Roon)"] --> P["LyrPlayer"]
-    P --> DAC["DAC"]
-```
+<img alt="Your music server, LyrPlayer and the DAC" src="images/use-case-player.svg">
 
 ### Room correction for the speakers, crossfeed for the headphones
 
 One LyrDSP serves the whole house, with a different profile for each player.
 
-```mermaid
-flowchart LR
-    SRV["Your music server (LMS or Roon)"] --> DSP["LyrDSP"]
-    DSP --> P1["LyrPlayer in the living room"]
-    DSP --> P2["LyrPlayer at the desk"]
-    P1 --> DAC1["DAC and speakers"]
-    P2 --> DAC2["DAC and headphones"]
-```
+<img alt="Your music server, LyrDSP and two LyrPlayers, one with speakers and one with headphones" src="images/use-case-house.svg">
 
 ### A phone and a USB DAC
 
 Your library on the go, straight to the DAC.
 
-```mermaid
-flowchart LR
-    SRV["Your music server (LMS or Roon)"] --> D["Android phone with LyrDroid"]
-    D --> USB["USB DAC"]
-    USB --> HP["Headphones"]
-```
+<img alt="Your music server, LyrDroid on the phone, a USB DAC and headphones" src="images/use-case-phone.svg">
 
 ### Your headphone profile on the phone too
 
 The same correction you use at home, on the phone.
 
-```mermaid
-flowchart LR
-    SRV["Your music server (LMS or Roon)"] --> DSP["LyrDSP"]
-    DSP --> D["Android phone with LyrDroid"]
-    D --> USB["USB DAC"]
-    USB --> HP["Headphones"]
-```
+<img alt="Your music server, LyrDSP, LyrDroid on the phone, a USB DAC and headphones" src="images/use-case-phone-dsp.svg">
 
 Roon works as the music server in every case. A few conveniences that rely on
 the LMS web interface, such as the Music page of LyrDroid, need LMS.
