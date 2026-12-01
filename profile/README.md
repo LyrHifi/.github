@@ -26,8 +26,8 @@ fetches the stream and decodes it.
 
 ```mermaid
 flowchart LR
-    LMS["LMS"] <-->|"SlimProto control"| P["LyrPlayer"]
-    LMS -->|"audio stream over HTTP"| P
+    SRV["LMS or Roon"] <-->|"SlimProto control"| P["LyrPlayer"]
+    SRV -->|"audio stream over HTTP"| P
     P -->|"PCM or DSD"| DAC["DAC"]
 ```
 
@@ -81,7 +81,7 @@ flowchart LR
 
 ## Roon
 
-LyrDSP and LyrDroid take Roon as their SlimProto server. Roon has no web
+LyrPlayer, LyrDSP and LyrDroid take Roon as their SlimProto server. Roon has no web
 interface of LMS, so:
 
 - the players follow the volume of Roon one way: a level set on the device
