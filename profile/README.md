@@ -1,115 +1,156 @@
 # LyrHifi
 
-LyrHifi plays music from Lyrion Music Server (LMS), or from Roon through its
-Squeezebox support, on computers, streamers and Android devices, and carries
-the samples to the DAC bit-perfect. LyrDSP, an optional DSP engine between the
-server and the players, gives each player its own conversion and correction
-profile.
+**Your Lyrion Music Server or Roon library, played bit-perfect on computers,
+streamers and Android phones, with a correction profile for every room and
+every pair of headphones.**
 
-## Components
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/lyrdsp-response-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/lyrdsp-response-light.png">
+  <img alt="The LyrDSP web interface showing the overall response of a living room correction profile" src="images/lyrdsp-response-light.png">
+</picture>
 
-| Component | What it is |
-|---|---|
-| [LyrPlayer](https://github.com/LyrHifi/lyrplayer) | Network audio player for Linux, macOS, FreeBSD and Windows. It plays from LMS directly, or renders the audio of LyrDSP. Bit-perfect integer PCM, DSD as DoP and as native DSD, on ALSA, CoreAudio, OSS, WASAPI and ASIO. |
-| [LyrDSP](https://github.com/LyrHifi/lyrdsp) | DSP engine: the server (bridge), its web UI and the LMS plugin that installs and runs it. Per-player conversion to PCM up to 768 kHz or DSD64 to DSD1024, and profiles with parametric EQ, FIR, gain, delay and crossfeed. |
-| [LyrDroid](https://github.com/LyrHifi/lyrdroid) | Android library and app that plays bit-perfect wherever the device allows it, from LMS directly or through LyrDSP. It plays on USB DACs through its own USB Audio Class driver, on the built-in DAC and on the Android audio paths. |
-| [slimproto-rs](https://github.com/LyrHifi/slimproto-rs) | Rust codec for SlimProto, the protocol between LMS and its players, used by LyrPlayer and LyrDSP. |
-| [sox-vulkan](https://github.com/simonefil/sox-vulkan) | The SoX fork LyrDSP runs its DSP chain on, on the CPU or on a GPU through Vulkan. LyrPlayer and LyrDroid decode with it when they play from the server directly. |
+## What you can do
 
-## Usage modes
+- **Play your library bit-perfect.** Music from Lyrion Music Server (LMS) or
+  Roon reaches your DAC sample for sample, on a computer, a streamer or an
+  Android phone, PCM and DSD alike.
+- **Use a USB DAC with an Android phone.** LyrDroid drives the DAC on its own,
+  at the rate of each track, and shows whether the playback is bit-perfect.
+- **Correct each room and each pair of headphones.** Every player gets its own
+  profile: parametric EQ for room modes, FIR filters from your measurements,
+  gain, delay and crossfeed for headphones.
+- **Choose the conversion for each DAC.** Upsample to high PCM rates or to DSD,
+  or keep the original rate, player by player.
+- **See what you hear.** The response graph shows the effect of every filter
+  and of the whole profile before you save it.
+- **Manage everything from a browser.** The web interface works on desktop and
+  on phone; your music server keeps driving playback as usual.
 
-### LyrPlayer, directly from the server
+## Products
 
-A computer or streamer with a DAC. The server drives playback, the player
-fetches the stream and decodes it.
+### LyrPlayer
+
+The player for your computer or streamer. It runs on macOS, Linux, FreeBSD and
+Windows, plays from LMS or Roon directly or through LyrDSP, and sends the
+music to your DAC untouched. A USB DAC that is switched off or unplugged picks
+up again where it left off.
+
+[Install and documentation](https://github.com/LyrHifi/lyrplayer#readme)
+
+### LyrDSP
+
+The sound processor between your music server and your players. It gives each
+player its own correction profile and conversion, changes them even in the
+middle of a track, and installs as an LMS plugin or runs in Docker.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/lyrdsp-players-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/lyrdsp-players-light.png">
+  <img alt="LyrDSP players page with three players, each with its own DSP profile" src="images/lyrdsp-players-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/lyrdsp-profile-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/lyrdsp-profile-light.png">
+  <img alt="LyrDSP profile editor with equalizer bands, crossfeed and the response of the selected band" src="images/lyrdsp-profile-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/lyrdsp-mobile-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/lyrdsp-mobile-light.png">
+  <img alt="LyrDSP players page on a phone" src="images/lyrdsp-mobile-light.png" width="300">
+</picture>
+
+[Install and documentation](https://github.com/LyrHifi/lyrdsp#readme)
+
+### LyrDroid
+
+Your Android phone as a hi-fi player. It plays from LMS, Roon or LyrDSP on a
+USB DAC, on the built-in DAC or on the other outputs of the phone. It starts
+when you plug in the DAC, pauses for a call and resumes after it.
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/lyrdroid-status-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="images/lyrdroid-status-light.png">
+    <img alt="LyrDroid status page" src="images/lyrdroid-status-light.png" width="250">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/lyrdroid-drawer-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="images/lyrdroid-drawer-light.png">
+    <img alt="LyrDroid menu" src="images/lyrdroid-drawer-light.png" width="250">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/lyrdroid-settings-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="images/lyrdroid-settings-light.png">
+    <img alt="LyrDroid settings" src="images/lyrdroid-settings-light.png" width="250">
+  </picture>
+</p>
+
+[Install and documentation](https://github.com/LyrHifi/lyrdroid#readme)
+
+### For developers
+
+[slimproto-rs](https://github.com/LyrHifi/slimproto-rs) is the Rust library
+LyrPlayer and LyrDSP use to talk to LMS, available for your own players.
+
+## Use cases
+
+### A computer or streamer next to your DAC
+
+Bit-perfect playback in the living room or at the desk.
 
 ```mermaid
 flowchart LR
-    SRV["LMS or Roon"] <-->|"SlimProto control"| P["LyrPlayer"]
-    SRV -->|"audio stream over HTTP"| P
-    P -->|"PCM or DSD"| DAC["DAC"]
+    SRV["Your music server (LMS or Roon)"] --> P["LyrPlayer"]
+    P --> DAC["DAC"]
 ```
 
-### LyrPlayer through LyrDSP
+### Room correction for the speakers, crossfeed for the headphones
 
-The server passes the files untouched to LyrDSP, which decodes them, runs the
-player's profile and conversion, and sends the processed audio to the player.
-Profiles and conversion are edited in the LyrDSP web UI; playback stays in the
-server. With LMS, the LyrDSP plugin brings the conversion rules into LMS and
-runs the bridge as a child process of LMS.
+One LyrDSP serves the whole house, with a different profile for each player.
 
 ```mermaid
 flowchart LR
-    SRV["LMS or Roon"] <-->|"SlimProto control"| DSP["LyrDSP"]
-    SRV -->|"files, untouched"| DSP
-    PLUG["LyrDSP plugin for LMS"] -.->|"installs and runs"| DSP
-    UI["LyrDSP web UI"] -->|"profiles and conversion"| DSP
-    DSP <-->|"control"| P["LyrPlayer"]
-    DSP -->|"processed audio"| P
-    P -->|"PCM or DSD"| DAC["DAC"]
+    SRV["Your music server (LMS or Roon)"] --> DSP["LyrDSP"]
+    DSP --> P1["LyrPlayer in the living room"]
+    DSP --> P2["LyrPlayer at the desk"]
+    P1 --> DAC1["DAC and speakers"]
+    P2 --> DAC2["DAC and headphones"]
 ```
 
-### LyrDroid, directly from the server
+### A phone and a USB DAC
 
-An Android device. LyrDroid decodes the stream with the SoX fork and plays it
-on the chosen output.
+Your library on the go, straight to the DAC.
 
 ```mermaid
 flowchart LR
-    SRV["LMS or Roon"] <-->|"SlimProto control"| D["LyrDroid"]
-    SRV -->|"audio stream"| D
-    D -->|"LyrDroid USB driver"| USB["USB DAC"]
-    D -->|"Android audio paths"| OUT["Built-in DAC or other Android output"]
+    SRV["Your music server (LMS or Roon)"] --> D["Android phone with LyrDroid"]
+    D --> USB["USB DAC"]
+    USB --> HP["Headphones"]
 ```
 
-### LyrDroid through LyrDSP
+### Your headphone profile on the phone too
 
-As with LyrPlayer, LyrDSP processes the audio and LyrDroid renders it.
+The same correction you use at home, on the phone.
 
 ```mermaid
 flowchart LR
-    SRV["LMS or Roon"] <-->|"SlimProto control"| DSP["LyrDSP"]
-    SRV -->|"files, untouched"| DSP
-    PLUG["LyrDSP plugin for LMS"] -.->|"installs and runs"| DSP
-    UI["LyrDSP web UI"] -->|"profiles and conversion"| DSP
-    DSP <-->|"control"| D["LyrDroid"]
-    DSP -->|"processed audio"| D
-    D -->|"LyrDroid USB driver"| USB["USB DAC"]
-    D -->|"Android audio paths"| OUT["Built-in DAC or other Android output"]
+    SRV["Your music server (LMS or Roon)"] --> DSP["LyrDSP"]
+    DSP --> D["Android phone with LyrDroid"]
+    D --> USB["USB DAC"]
+    USB --> HP["Headphones"]
 ```
 
-## Roon
+Roon works as the music server in every case. A few conveniences that rely on
+the LMS web interface, such as the Music page of LyrDroid, need LMS.
 
-LyrPlayer, LyrDSP and LyrDroid take Roon as their SlimProto server. Roon has no web
-interface of LMS, so:
+## Get started
 
-- the players follow the volume of Roon one way: a level set on the device
-  does not reach Roon and is replaced by its next volume;
-- in LyrDSP, the source is the SlimProto address of Roon, with the LMS web
-  interface turned off in the settings; the LMS plugin applies to LMS only;
-- in LyrDroid, the Music page, which shows the Material Skin of LMS, and the
-  volume alignment to LMS are not available.
-
-## Where to start
-
-- **A computer or streamer with a DAC, no DSP**: install
-  [LyrPlayer](https://github.com/LyrHifi/lyrplayer#readme); its
-  [manual](https://github.com/LyrHifi/lyrplayer/blob/HEAD/docs/lyrplayer.pdf)
-  covers every option, output and playback mode.
-- **DSP for one or more players**: install
-  [LyrDSP](https://github.com/LyrHifi/lyrdsp#installation) as an LMS plugin,
-  or with [Docker](https://github.com/LyrHifi/lyrdsp#docker), then start
-  [LyrPlayer](https://github.com/LyrHifi/lyrdsp#players) in middleware mode on
-  each machine with a DAC.
-  [PROJECT.md](https://github.com/LyrHifi/lyrdsp/blob/HEAD/docs/PROJECT.md)
-  describes the architecture,
-  [LINUX.md](https://github.com/LyrHifi/lyrdsp/blob/HEAD/docs/LINUX.md) the
-  build from source.
-- **An Android device**: build and install
-  [LyrDroid](https://github.com/LyrHifi/lyrdroid#installing); in its settings
-  choose LMS or LyrDSP as the source, and the output and driver to play on.
-- **A SlimProto client of your own**: use
-  [slimproto-rs](https://github.com/LyrHifi/slimproto-rs#readme).
+- **LyrPlayer**: [install it](https://github.com/LyrHifi/lyrplayer#releases) on each computer or streamer with a DAC.
+- **LyrDSP**: [install it](https://github.com/LyrHifi/lyrdsp#installation) as an LMS plugin or with Docker.
+- **LyrDroid**: [install it](https://github.com/LyrHifi/lyrdroid#installing) on your Android phone.
 
 ## License
 
