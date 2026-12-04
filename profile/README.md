@@ -34,10 +34,9 @@ every pair of headphones.**
 
 ### LyrPlayer
 
-The player for your computer or streamer. It runs on macOS, Linux, FreeBSD and
-Windows, plays from LMS or Roon directly or through LyrDSP, and sends the
-music to your DAC untouched. With LMS it takes the place of Squeezelite, and
-on Windows it plays through ASIO natively.
+The LyrDSP player for your computer or streamer. It runs on macOS, Linux,
+FreeBSD and Windows, connects to LyrDSP and sends the music to your DAC
+untouched. On Windows it plays through ASIO natively.
 
 [Install and documentation](https://github.com/LyrHifi/lyrplayer#readme)
 
@@ -106,7 +105,7 @@ can any other output of the phone.
 ### For developers
 
 [slimproto-rs](https://github.com/LyrHifi/slimproto-rs) is the Rust library
-LyrPlayer and LyrDSP use to talk to LMS, available for your own players.
+LyrDSP uses to talk to LMS, available for your own players.
 
 ## Use cases
 
@@ -115,7 +114,7 @@ LyrPlayer and LyrDSP use to talk to LMS, available for your own players.
 Bit-perfect playback in the living room or at the desk.
 
 <p align="center">
-  <img alt="Your music server, LyrPlayer and the DAC" src="images/use-case-player.svg">
+  <img alt="Your music server, LyrDSP decoding and processing the music, LyrPlayer on the computer or streamer, and the DAC" src="images/use-case-player.svg">
 </p>
 
 ### Room correction for the speakers, crossfeed for the headphones
@@ -147,7 +146,7 @@ the LMS web interface, such as the Music page of LyrDroid, need LMS.
 
 ## Get started
 
-- **LyrPlayer**: [install it](https://github.com/LyrHifi/lyrplayer#releases) on each computer or streamer with a DAC.
+- **LyrPlayer**: [install it](https://github.com/LyrHifi/lyrplayer/releases) on each computer or streamer with a DAC.
 - **LyrDSP**: [install it](https://github.com/LyrHifi/lyrdsp#installation) as an LMS plugin or with Docker.
 - **LyrDroid**: [install it](https://github.com/LyrHifi/lyrdroid#installing) on your Android phone.
 
