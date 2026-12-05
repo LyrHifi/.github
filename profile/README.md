@@ -74,9 +74,9 @@ middle of a track, and installs as an LMS plugin or runs in Docker.
 
 ### LyrDroid
 
-Your Android phone as a hi-fi player. It plays from LMS, Roon or LyrDSP on a
-USB DAC through its own USB driver, bit-perfect in PCM and DSD, without the
-Android audio stack. Devices with a hi-res built-in DAC, such as LG V series
+Your Android phone as a hi-fi player for LyrDSP. It plays on a USB DAC
+through its own USB driver, bit-perfect in PCM and DSD, without the Android
+audio stack. Devices with a hi-res built-in DAC, such as LG V series
 phones and HiBy, Cayin and FiiO digital audio players, can use it too, as
 can any other output of the phone.
 
@@ -125,24 +125,16 @@ One LyrDSP serves the whole house, with a different profile for each player.
   <img alt="Your music server, LyrDSP and two LyrPlayers, one with speakers and one with headphones" src="images/use-case-house.svg">
 </p>
 
-### A phone and a USB DAC
+### A phone and a USB DAC, with your headphone profile
 
-Your library on the go, straight to the DAC.
-
-<p align="center">
-  <img alt="Your music server, LyrDroid on the phone, a USB DAC and headphones" src="images/use-case-phone.svg">
-</p>
-
-### Your headphone profile on the phone too
-
-The same correction you use at home, on the phone.
+Your library on the go, straight to the DAC, with the same correction you use
+at home.
 
 <p align="center">
   <img alt="Your music server, LyrDSP, LyrDroid on the phone, a USB DAC and headphones" src="images/use-case-phone-dsp.svg">
 </p>
 
-Roon works as the music server in every case. A few conveniences that rely on
-the LMS web interface, such as the Music page of LyrDroid, need LMS.
+Roon works as the music server in every case.
 
 ## Get started
 
